@@ -6,8 +6,8 @@ make_table.py - the paper's tables from the outputs of run_all.sh, as Markdown
   Table 2       first round: the query-free control (round1)
   Section 5     the style probe and the changed-fact test (round1, cr_analysis.py)
   Table 3       second round: the symmetric VitaminC benchmark (round2, diagnose)
-  Appendix C    checking our training of SparseCL (validate)
-  Appendix D    capacity: six MOLDCAST configurations (round2, diagnose)
+  Section 7     checking our training of SparseCL (validate)
+  Table 4       capacity: six MOLDCAST configurations (round2, diagnose)
   Section 8     slot analysis and the number probe (analysis)
 
 Mean +- standard deviation over three seeds for every trained model.
@@ -141,11 +141,11 @@ def main():
                  f"| {ms(diag(dm, arm, '', 'pairwise'), 1, pct=True)} | {ms(diag(dm, arm, '_queryfree', 'pairwise'), 1, pct=True)} "
                  f"| {ms(diag(dm, arm, '', 'test_only_ndcg10'))} | {ms(diag(dm, arm, '_queryfree', 'test_only_ndcg10'))} |")
 
-    # ---- Appendix C: validation of our SparseCL training
+    # ---- Section 7: validation of our SparseCL training
     vh, vv = load("results/validate_hotpotqa.json") or {}, load("results/validate_vitaminc.json") or {}
     rel, our = vh.get("results/val_emb_released.npz", {}), vh.get("results/val_emb_ours.npz", {})
     vit = list(vv.values())
-    L += ["", "## Appendix C. Checking our training of SparseCL", "",
+    L += ["", "## Section 7. Checking our training of SparseCL", "",
           "| Data | Model | NDCG@10 | Hoyer: contradiction | Hoyer: confounder | Sparse score prefers the contradiction (%) |",
           "| --- | --- | --- | --- | --- | --- |",
           f"| HotpotQA | released | {ms([scl_output(f'{SCL}/test_hotpotqa_bge_zeroshot_hoyer/hotpotqa_parallel_output')[0]])} "
@@ -155,8 +155,8 @@ def main():
           f"| VitaminC | our training | {ms(sv)} | {ms([x.get('target') for x in vit])} "
           f"| {ms([x.get('confounder') for x in vit])} | {ms([x.get('pairwise') for x in vit], 1, pct=True)} |"]
 
-    # ---- Appendix D: capacity
-    L += ["", "## Appendix D. How much capacity MOLDCAST needs (symmetric benchmark, test)", "",
+    # ---- Table 4: capacity
+    L += ["", "## Table 4. How much capacity MOLDCAST needs (symmetric benchmark, test)", "",
           "| Configuration | Numbers | NDCG@10 | Pairwise (%) | Pairwise, query-free (%) |", "| --- | --- | --- | --- | --- |"]
     for arm, label, numbers in (("cr2", "2 x 1", "774"), ("cr16x1", "16 x 1", "816"), ("cr64x1", "64 x 1", "960"),
                                 ("cr2x8", "2 x 8", "788"), ("cr16", "16 x 8", "928"), ("cr64x8", "64 x 8", "1,408")):
@@ -179,7 +179,7 @@ def main():
     if not pr:                                  # not computed yet: one column of "-"
         pr = [{"seed": "-", **{k: None for k in ("same_number_other_template_ratio", "digit_word_top1",
                                                   "digit_word_ratio", "last_digit_ratio", "magnitude_spearman")}}]
-    L += ["", "## Section 8 / Appendix C table. How MOLDCAST 16 x 8 encodes numbers (probe_numbers.py)", "",
+    L += ["", "## Section 8. How MOLDCAST 16 x 8 encodes numbers (probe_numbers.py)", "",
           "| Measure | " + " | ".join(f"seed {r['seed']}" for r in pr) + " |", "| --- |" + " --- |" * len(pr)]
     for key, label, pct in (("same_number_other_template_ratio", "Same number, other template (clash ratio)", False),
                             ("digit_word_top1", "Word finds its digit (top-1; chance 1%)", True),

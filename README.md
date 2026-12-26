@@ -24,18 +24,18 @@ cr/cr_train.py              training (Section 3, Appendix A)
 cr/cr_eval.py               evaluation: NDCG@10, shortlist reranking and exact search, query-free control
 cr/cr_data.py               data loading (SparseCL's file format)
 cr/cr_analysis.py           first round: the style probe and the changed-fact test (Section 5)
-cr/probe_build.py           first round: sentences with exactly one changed fact (Section 5, Appendix B)
-cr/slot_inspect.py          first round: readings of individual slots (Appendix B)
+cr/probe_build.py           first round: sentences with exactly one changed fact (Section 5)
+cr/slot_inspect.py          first round: readings of individual slots (Section 5)
 cr/test_cr.py               unit tests of the model and evaluation code
 
-diagnose_ours.py            pairwise accuracy and the test-only corpus for MOLDCAST (Table 3)
+diagnose_ours.py            pairwise accuracy and the test-only corpus for MOLDCAST (Tables 3 and 4)
 diagnose_sparsecl.py        the same for SparseCL, from its own embeddings (Table 3)
 make_dump_script.py         writes sparsecl_repo/dump_emb.py: SparseCL's test script that saves embeddings
-check_sparsecl_training.py  Hoyer sparsity of SparseCL's trained models (Appendix C)
+check_sparsecl_training.py  Hoyer sparsity of SparseCL's trained models (Section 7)
 
 interpret_slots.py          slot analysis of MOLDCAST 16x8 (Section 8)
 explore_slots.py            value clusters of MOLDCAST 16x8 on the corpus (Section 8)
-probe_numbers.py            controlled number probe (Section 8, Appendix C)
+probe_numbers.py            controlled number probe (Section 8)
 
 tests/smoke.sh              a quick check of the benchmark builder (no GPU, a few seconds)
 expected_results/           the outputs of our runs behind the paper, to compare yours with (see below)
@@ -84,11 +84,11 @@ after the other on the current machine instead.
 
 | Command | Paper | What it runs |
 | --- | --- | --- |
-| `bash run_all.sh round1` | Section 5: Tables 1 and 2, Appendix B | zero-shot cosine; MOLDCAST 16x8 and 2x1 on ArguAna, MSMARCO and HotpotQA (3 seeds each), normally and query-free; the style probe and the changed-fact test; SparseCL's released models, normally and query-free; slot readings |
-| `bash run_all.sh round2` | Sections 6 and 7: Table 3, Appendix D | builds and checks the VitaminC benchmark; zero-shot cosine; MOLDCAST in six configurations (3 seeds each); SparseCL trained on the benchmark (3 seeds) |
-| `bash run_all.sh diagnose` | Table 3, Appendix D | pairwise accuracy and the test-only corpus, for MOLDCAST and SparseCL (after `round2`) |
-| `bash run_all.sh validate` | Section 7, Appendix C | SparseCL trained by our pipeline on its own HotpotQA data, against its released model, and the Hoyer check on both benchmarks (after `diagnose`) |
-| `bash run_all.sh analysis` | Section 8, Appendix C | slot analysis, value clusters and the number probe of MOLDCAST 16x8 (after `round2`) |
+| `bash run_all.sh round1` | Section 5: Tables 1 and 2 | zero-shot cosine; MOLDCAST 16x8 and 2x1 on ArguAna, MSMARCO and HotpotQA (3 seeds each), normally and query-free; the style probe and the changed-fact test; SparseCL's released models, normally and query-free; slot readings |
+| `bash run_all.sh round2` | Sections 6 and 7: Tables 3 and 4 | builds and checks the VitaminC benchmark; zero-shot cosine; MOLDCAST in six configurations (3 seeds each); SparseCL trained on the benchmark (3 seeds) |
+| `bash run_all.sh diagnose` | Tables 3 and 4 | pairwise accuracy and the test-only corpus, for MOLDCAST and SparseCL (after `round2`) |
+| `bash run_all.sh validate` | Section 7 | SparseCL trained by our pipeline on its own HotpotQA data, against its released model, and the Hoyer check on both benchmarks (after `diagnose`) |
+| `bash run_all.sh analysis` | Section 8 | slot analysis, value clusters and the number probe of MOLDCAST 16x8 (after `round2`) |
 | `bash run_all.sh tables` | all | only rebuilds `results/paper_tables.md` |
 
 `round1` and `round2` are independent and can run at the same time. Every mode skips the steps
@@ -123,11 +123,11 @@ SparseCL 79% / 28% / 63%. Style probe AUC of the best single slot: 0.86 / 0.91 /
 (MOLDCAST 16x8), 0.588 (MOLDCAST 2x1); pairwise accuracy 1.2%, 12.1%, 39.9% and 24.4%; test-only
 NDCG@10 0.566, 0.604, 0.668 and 0.629.
 
-**Appendix C**: on HotpotQA, our training of SparseCL reaches NDCG@10 0.965 (released: 0.966), with
+**Section 7**: on HotpotQA, our training of SparseCL reaches NDCG@10 0.965 (released: 0.966), with
 median Hoyer sparsity 0.632 for contradictions and 0.283 for confounders (released: 0.631 and 0.281).
 On VitaminC, the same training gives 0.209 and 0.210.
 
-**Appendix D** (pairwise accuracy): 2x1 24.4%, 16x1 15.7%, 64x1 16.3%, 2x8 39.6%, 16x8 39.9%,
+**Table 4** (pairwise accuracy): 2x1 24.4%, 16x1 15.7%, 64x1 16.3%, 2x8 39.6%, 16x8 39.9%,
 64x8 35.6%.
 
 **Section 8**: 13 of 16 slots carry 80% of a clash; the largest slot carries 7%. In the number
@@ -176,7 +176,7 @@ bash tests/smoke.sh                       # the benchmark builder and its checks
 
 ## Notes
 
-- **Appendix B.** The slot readings in the paper come from pilot models with the same
+- **Slot readings (Section 5).** The slot readings in the paper come from pilot models with the same
   configurations as the final ones. `round1` produces the same reports for the final models
   (`cr/runs/cr16_hotpotqa_s0/last/slot_inspect_hotpotqa.md` and the same for `cr2`). The individual
   passages differ from those in the paper, because the slots are learned anew in every run.

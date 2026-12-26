@@ -38,7 +38,7 @@ Exact search over the whole corpus, MOLDCAST 16 x 8: ArguAna 0.686 ± 0.002, MSM
 | MOLDCAST, 16 x 8 | 0.621 ± 0.002 | 0.559 ± 0.001 | 39.9 ± 1.2 | 12.5 ± 1.4 | 0.668 ± 0.001 | 0.595 ± 0.002 |
 | MOLDCAST, 2 x 1 | 0.588 ± 0.024 | 0.545 ± 0.008 | 24.4 ± 8.1 | 8.6 ± 4.8 | 0.629 ± 0.025 | 0.581 ± 0.012 |
 
-## Appendix C. Checking our training of SparseCL
+## Section 7. Checking our training of SparseCL
 
 | Data | Model | NDCG@10 | Hoyer: contradiction | Hoyer: confounder | Sparse score prefers the contradiction (%) |
 | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Exact search over the whole corpus, MOLDCAST 16 x 8: ArguAna 0.686 ± 0.002, MSM
 | HotpotQA | our training | 0.965 | 0.632 | 0.283 | 96.8 |
 | VitaminC | our training | 0.569 ± 0.002 | 0.209 ± 0.001 | 0.210 ± 0.002 | 44.2 ± 0.2 |
 
-## Appendix D. How much capacity MOLDCAST needs (symmetric benchmark, test)
+## Table 4. How much capacity MOLDCAST needs (symmetric benchmark, test)
 
 | Configuration | Numbers | NDCG@10 | Pairwise (%) | Pairwise, query-free (%) |
 | --- | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ Exact search over the whole corpus, MOLDCAST 16 x 8: ArguAna 0.686 ± 0.002, MSM
 | 1 | 13.0 | 7% | 0.003 (0.004) | 11% / 11% | 2.0-2.1 |
 | 2 | 13.0 | 7% | 0.004 (0.004) | 11% / 11% | 1.9-2.0 |
 
-## Section 8 / Appendix C table. How MOLDCAST 16 x 8 encodes numbers (probe_numbers.py)
+## Section 8. How MOLDCAST 16 x 8 encodes numbers (probe_numbers.py)
 
 | Measure | seed 0 | seed 1 | seed 2 |
 | --- | --- | --- | --- |

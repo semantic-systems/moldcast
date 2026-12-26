@@ -3,16 +3,16 @@
 # on this machine). Run  bash setup.sh  once first. Finished steps are skipped, so a mode can be
 # rerun safely after a failure. Each mode ends with  results/paper_tables.md  (make_table.py).
 #
-#   bash run_all.sh round1     Section 5 (Tables 1 and 2, Appendix B): zero-shot cosine, MOLDCAST
+#   bash run_all.sh round1     Section 5 (Tables 1 and 2): zero-shot cosine, MOLDCAST
 #                              16x8 and 2x1 on SparseCL's benchmarks (3 seeds), query-free, the style
 #                              probe and changed-fact test (cr_analysis.py); SparseCL's released
 #                              models normally and query-free; slot readings (slot_inspect.py)
-#   bash run_all.sh round2     Sections 6-7 (Table 3, Appendix D): builds the symmetric VitaminC
+#   bash run_all.sh round2     Sections 6-7 (Tables 3 and 4): builds the symmetric VitaminC
 #                              benchmark and checks it; zero-shot cosine; MOLDCAST in six
 #                              configurations (3 seeds); SparseCL trained on the benchmark (3 seeds)
 #   bash run_all.sh diagnose   (after round2) pairwise accuracy and the test-only corpus (Table 3)
 #   bash run_all.sh validate   (after diagnose) our training of SparseCL on its own HotpotQA data
-#                              against its released model, and the Hoyer check (Appendix C)
+#                              against its released model, and the Hoyer check (Section 7)
 #   bash run_all.sh analysis   (after round2) Section 8: slot analysis, value clusters and the
 #                              number probe of MOLDCAST 16x8
 #   bash run_all.sh tables     only rebuild results/paper_tables.md
@@ -35,7 +35,7 @@ declare -A ARM_FLAGS=([cr16]="--n_slots 16 --value_dim 8" [cr2]="--n_slots 2 --v
   [cr2x8]="--n_slots 2 --value_dim 8" [cr16x1]="--n_slots 16 --value_dim 1" \
   [cr64x1]="--n_slots 64 --value_dim 1" [cr64x8]="--n_slots 64 --value_dim 8")
 ROUND1_ARMS="cr16 cr2"                           # Table 1
-ROUND2_ARMS="cr16 cr2 cr2x8 cr16x1 cr64x1 cr64x8"  # Table 3 (cr16, cr2) and Appendix D (all six)
+ROUND2_ARMS="cr16 cr2 cr2x8 cr16x1 cr64x1 cr64x8"  # Table 3 (cr16, cr2) and Table 4 (all six)
 mkdir -p logs/slurm logs/local logs/jobs results
 
 if [ "$MODE" != tables ]; then
@@ -130,7 +130,7 @@ if [ "$MODE" = round1 ]; then
     id=$(submit sparsecl_released $TIME_TRAIN "" "$CMD")
     echo "sparsecl_released: job $id"; ALL="$ALL $id"
   fi
-  # slot readings (Appendix B): extremes of individual slots, HotpotQA, seed 0
+  # slot readings (Section 5): extremes of individual slots, HotpotQA, seed 0
   if [ ! -f cr/runs/cr2_hotpotqa_s0/last/slot_inspect_hotpotqa.md ]; then
     deps="${JOB[cr16_hotpotqa_s0]:-} ${JOB[cr2_hotpotqa_s0]:-}"
     CMD="cd cr && { [ -f ../data/probe_hotpotqa.jsonl ] || python probe_build.py --dataset hotpotqa \
@@ -205,7 +205,7 @@ if [ "$MODE" = diagnose ]; then
   fi
 fi
 
-# ---------------------------------------------------------------- validate (Appendix C)
+# ---------------------------------------------------------------- validate (Section 7)
 if [ "$MODE" = validate ]; then
   [ -f data/hotpotqa_train_gpt4_final.csv ] || { echo "SparseCL's HotpotQA data is missing: bash setup.sh"; exit 1; }
   for s in $SEEDS; do
