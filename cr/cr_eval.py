@@ -71,7 +71,9 @@ def cached_cos(cos_name, texts, max_len, args, device, amp):
     enc = CosEncoder(cos_name, max_len=max_len)
     e = enc.encode(texts, bs=args.bs, device=device, amp=amp)
     os.makedirs(args.cache_dir, exist_ok=True)
-    torch.save(e, path)
+    tmp = f"{path}.{os.getpid()}.tmp"             # atomic: parallel jobs share the cache
+    torch.save(e, tmp)
+    os.replace(tmp, path)
     return e
 
 

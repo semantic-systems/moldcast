@@ -1,0 +1,32 @@
+{
+ "dataset": "counterfact",
+ "corpus": 38576,
+ "inner_product_rel_error": 1.0147263083126745e-06,
+ "alpha_hard": 0.09124814302559076,
+ "dev_hard": {
+  "ndcg10": 0.5837647914886475,
+  "test_only_ndcg10": 0.8968226909637451,
+  "pairwise": 0.13397128880023956,
+  "top10_false_clash": 0.6597620248794556
+ },
+ "test_hard": {
+  "ndcg10": 0.567520022392273,
+  "test_only_ndcg10": 0.6131340861320496,
+  "pairwise": 0.11916462332010269,
+  "top10_false_clash": 0.6638752222061157
+ },
+ "alpha_oracle": 0.16226469394669477,
+ "dev_oracle": {
+  "ndcg10": 0.7397946119308472,
+  "test_only_ndcg10": 0.9203664064407349,
+  "pairwise": 0.5418660044670105,
+  "top10_false_clash": 0.885479748249054
+ },
+ "test_oracle": {
+  "ndcg10": 0.7294226288795471,
+  "test_only_ndcg10": 0.7731863260269165,
+  "pairwise": 0.5447379350662231,
+  "top10_false_clash": 0.8777243494987488
+ },
+ "alpha_unit": 0.6842645406723022
+}

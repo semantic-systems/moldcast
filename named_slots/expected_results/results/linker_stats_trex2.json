@@ -1,0 +1,33 @@
+{
+ "meta": {
+  "linker": "ReFinED",
+  "model": "wikipedia_model",
+  "entity_set": "wikipedia",
+  "texts": 14858,
+  "with_entity": 14816
+ },
+ "dev": {
+  "queries": 1104,
+  "query_has_entity": 0.9972826086956522,
+  "subject_found_in_query": 0.8106884057971014,
+  "subject_found_in_target": 0.8342391304347826,
+  "subject_found_in_both": 0.7934782608695652,
+  "first_entity_is_subject": 0.37228260869565216,
+  "query_and_target_share_an_entity": 0.967391304347826,
+  "query_and_confounder_share_an_entity": 0.9936594202898551,
+  "entities_per_query": 3.677536231884058,
+  "other_passages_sharing_an_entity": 165.49728393554688
+ },
+ "test": {
+  "queries": 2346,
+  "query_has_entity": 0.9974424552429667,
+  "subject_found_in_query": 0.808610400682012,
+  "subject_found_in_target": 0.8329070758738278,
+  "subject_found_in_both": 0.7932651321398124,
+  "first_entity_is_subject": 0.38064791133844844,
+  "query_and_target_share_an_entity": 0.9701619778346121,
+  "query_and_confounder_share_an_entity": 0.9957374254049446,
+  "entities_per_query": 3.837169650468883,
+  "other_passages_sharing_an_entity": 158.36572265625
+ }
+}

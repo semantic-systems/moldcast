@@ -68,6 +68,8 @@ def parse():
     ap.add_argument("--n_mix", type=int, default=2)
     ap.add_argument("--value_act", choices=["linear", "tanh", "sphere"], default="linear",
                     help="sphere: unit-length values (bounded; helps approximate search)")
+    ap.add_argument("--score", choices=["clash", "ip"], default="clash",
+                    help="ip: baseline, a free asymmetric inner product with as many numbers as the clash")
     ap.add_argument("--gate_dim", type=int, default=16,
                     help="topic gate on the clash term (0 = ungated K)")
     ap.add_argument("--span_k", type=int, default=0,
@@ -178,8 +180,9 @@ def batch_loss(model, batch, cos_emb, idx, contra, device, amp, args):
     logits = logits.masked_fill(mask, -1e4)
     labels = torch.arange(B, device=device)
     nce = F.cross_entropy(logits, labels)
-    commit = F.relu(args.commit_floor - a.mean(1)).mean()
-    loss = nce + args.w_commit * commit
+    loss = nce
+    if args.score == "clash":                       # the baseline has no commitments
+        loss = loss + args.w_commit * F.relu(args.commit_floor - a.mean(1)).mean()
     st = {}
     eps = 1e-6
     # per-slot clash of each true contradiction pair (anchor i, positive i)
@@ -289,7 +292,7 @@ def main():
                         args.init_wk, args.init_wcos, frozen_backbone=args.single_pass,
                         cos_pooling=cos_pooling, span_k=args.span_k,
                         span_window=args.span_window,
-                        slot_attention=args.slot_attention).to(device)
+                        slot_attention=args.slot_attention, score=args.score).to(device)
     if args.grad_ckpt and not args.single_pass:
         model.encoder.gradient_checkpointing_enable()
     other = [p for n, p in model.named_parameters() if not n.startswith("encoder.")]

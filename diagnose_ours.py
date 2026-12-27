@@ -26,8 +26,6 @@ from cr_data import load_split          # noqa: E402
 from cr_eval import cached_cos          # noqa: E402
 from cr_model import SlotEncoder        # noqa: E402
 
-SEEDS = (0, 1, 2)
-
 
 def parse():
     ap = argparse.ArgumentParser(description=__doc__,
@@ -38,7 +36,8 @@ def parse():
     ap.add_argument("--max_len", type=int, default=256)
     ap.add_argument("--bs", type=int, default=128)
     ap.add_argument("--arms", nargs="+", default=["cr16", "cr2"], help="configurations (run names)")
-    ap.add_argument("--dataset", default="vitaminc", help="the benchmark (vitaminc)")
+    ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
+    ap.add_argument("--dataset", default="vitaminc", help="a symmetric benchmark")
     ap.add_argument("--out", default="results/diagnose_ours.json")
     # cached_cos reads these from its args
     ap.add_argument("--cache_dir", default="cr/cache")
@@ -95,7 +94,7 @@ def main():
     print("cosine", res["cosine"], flush=True)
 
     for arm in args.arms:
-        for s in SEEDS:
+        for s in args.seeds:
             path = os.path.join(args.runs, f"{arm}_{args.dataset}_s{s}", "last")
             if not os.path.exists(os.path.join(path, "model.pt")):
                 continue

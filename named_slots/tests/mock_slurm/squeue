@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+import json, os
+Q = os.environ["MOCK_Q"]
+for f in sorted(os.listdir(Q)) if os.path.isdir(Q) else []:
+    j = json.load(open(f"{Q}/{f}"))
+    if j["state"] in ("PENDING", "RUNNING"):
+        print(j["id"], j["state"])

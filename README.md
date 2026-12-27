@@ -1,7 +1,24 @@
-# MOLDCAST: Contradiction Retrieval with a Single Inner Product
+# MOLDCAST: Finding and Explaining Contradictions with a Single Inner Product
 
 This repository contains the code to reproduce every experiment in the paper. It also contains the
-code to build the symmetric VitaminC benchmark introduced in the paper.
+code to build the symmetric benchmarks introduced in the paper.
+
+It has two parts. The main folder holds MOLDCAST, SparseCL's benchmarks and the VitaminC benchmark.
+`named_slots/` holds the slots that are tied to Wikidata properties, with the CounterFact and T-REx
+benchmarks and the tests of the explanations. It has its own scripts and README.
+
+| In the paper | Where |
+| --- | --- |
+| Section 3, Table 1: SparseCL's benchmarks, query-free control | `bash run_all.sh round1` |
+| Sections 4 and 5, Table 2: the VitaminC benchmark | `bash run_all.sh round2`, then `diagnose` and `validate` |
+| Section 5, what the free slots encode | `bash run_all.sh analysis` |
+| Appendix, Table 5: capacity | `bash run_all.sh round2` |
+| Sections 6 and 7, Tables 3, 4 and 6: named slots | `named_slots/` |
+| Every system on all three symmetric benchmarks, with one set of settings | `bash run_extra.sh all` |
+
+The section and table numbers in the rest of this file, in the scripts and in the output of
+`make_table.py` are those of the paper's first version, "Contradiction Retrieval with a Single Inner
+Product" (arXiv 2611.38271).
 
 MOLDCAST is a contradiction detector whose score is a single inner product. Each passage is
 described by learned slots. Its score is cosine similarity plus a *clash* term, which can be
@@ -37,6 +54,13 @@ interpret_slots.py          slot analysis of MOLDCAST 16x8 (Section 8)
 explore_slots.py            value clusters of MOLDCAST 16x8 on the corpus (Section 8)
 probe_numbers.py            controlled number probe (Section 8)
 
+run_extra.sh                every system on the three symmetric benchmarks (see below)
+make_table_extra.py         prints its tables (results/extra_tables.md)
+nli_baseline.py             an off-the-shelf NLI cross-encoder on the symmetric benchmarks
+cr/test_ip.py               unit tests of the baseline without the clash form
+named_slots/                slots tied to Wikidata properties (own README)
+
+tests/smoke_extra.sh        run_extra.sh end to end on fake data (no GPU, about 5 minutes)
 tests/smoke.sh              a quick check of the benchmark builder (no GPU, a few seconds)
 expected_results/           the outputs of our runs behind the paper, to compare yours with (see below)
 requirements.txt            the main environment's packages
@@ -106,6 +130,25 @@ that have already finished, so it can safely be run again after a failure. When 
 SparseCL's models and outputs are in `sparsecl_repo/results/` and `sparsecl_repo/test_results/`.
 All other results are in `results/`.
 
+## Every system on the three symmetric benchmarks
+
+`bash run_extra.sh all` trains and evaluates every system on VitaminC, CounterFact and T-REx with one
+set of settings, five seeds each (`SEEDS="0 1 2"` for three), and writes `results/extra_tables.md`:
+
+- **MOLDCAST** 16x8, exactly as in `run_all.sh`. The free slots inside `named_slots/` use another slot
+  head and other settings, because they are the control for the named slots.
+- **A plain inner product** (`cr_train.py --score ip`): the same encoder, slot head, training and number
+  of stored values, but the head outputs the query vector and the stored vector directly. The
+  difference to MOLDCAST is what the form of the clash contributes.
+- **SparseCL**, trained on each benchmark with its own code, normally and query-free.
+- **An NLI cross-encoder** (`cross-encoder/nli-deberta-v3-base`), reranking the cosine top 100. It reads
+  query and passage together, so it cannot be indexed.
+
+It needs `data/vitaminc_*` (built by `run_all.sh round2`). The CounterFact and T-REx files behind the
+paper are unpacked from `named_slots/expected_results/benchmarks.tar.gz`. Its models go to
+`cr/runs_extra/`, so the runs behind the other tables are not touched. `moldcast`, `ip`, `sparsecl`,
+`nli` or `tables` instead of `all` runs one part.
+
 ## Expected results
 
 `make_table.py` prints the paper's tables. These are the values reported in the paper (mean ±
@@ -172,6 +215,8 @@ shows examples.
 
 ```
 bash tests/smoke.sh                       # the benchmark builder and its checks on fake data: seconds, no GPU
+bash tests/smoke_extra.sh                 # run_extra.sh on fake data with tiny models: about 5 minutes, no GPU
+bash named_slots/tests/smoke.sh           # the named slots on fake data with tiny models: about 5 minutes, no GPU
 ```
 
 ## Notes
@@ -186,4 +231,6 @@ bash tests/smoke.sh                       # the benchmark builder and its checks
   SparseCL's scoring rule to the embeddings that its own script computes (`make_dump_script.py`).
 - **Licence.** The code is released under the MIT licence (`LICENSE`). The benchmark is derived
   from VitaminC, which is released under CC BY-SA 3.0 following Wikipedia's terms, so the benchmark
-  data built by `build_vitaminc.py` is distributed under CC BY-SA 3.0.
+  data built by `build_vitaminc.py` is distributed under CC BY-SA 3.0. The T-REx benchmark contains
+  Wikipedia sentences too, and the CounterFact benchmark is derived from CounterFact; see their
+  authors' terms.

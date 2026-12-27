@@ -1,0 +1,241 @@
+{
+ "name": "trex3",
+ "source": "T-REx (LAMA release)",
+ "relations": [
+  "P30",
+  "P27",
+  "P176",
+  "P103",
+  "P495",
+  "P17",
+  "P20",
+  "P449",
+  "P740",
+  "P19",
+  "P159",
+  "P364",
+  "P127",
+  "P140",
+  "P641",
+  "P36"
+ ],
+ "relation_counts": {
+  "P30": 450,
+  "P27": 354,
+  "P176": 403,
+  "P103": 318,
+  "P495": 450,
+  "P17": 464,
+  "P20": 438,
+  "P449": 490,
+  "P740": 569,
+  "P19": 288,
+  "P159": 591,
+  "P364": 283,
+  "P127": 369,
+  "P140": 258,
+  "P641": 0,
+  "P36": 319
+ },
+ "settings": {
+  "paraphraser": "backtranslate",
+  "max_words": 45,
+  "typed": true
+ },
+ "splits": {
+  "train": {
+   "pairs": 4247,
+   "queries": 8494,
+   "corpus": 8494,
+   "heldout_template_pairs": 0,
+   "mean_words": 24.6,
+   "subject_name_differs_from_label": 0.286
+  },
+  "dev": {
+   "pairs": 603,
+   "queries": 1206,
+   "corpus": 1206,
+   "heldout_template_pairs": 0,
+   "mean_words": 23.6,
+   "subject_name_differs_from_label": 0.279
+  },
+  "test": {
+   "pairs": 1194,
+   "queries": 2388,
+   "corpus": 2388,
+   "heldout_template_pairs": 0,
+   "mean_words": 24.8,
+   "subject_name_differs_from_label": 0.307
+  }
+ },
+ "examples": [
+  {
+   "split": "train",
+   "relation": "P495",
+   "a": "The killing was widely covered in the national news in Canada, and led to significant controversy around whether the attack constituted a hate crime.",
+   "b": "The killing was widely covered in the national news in Mexico, and led to significant controversy around whether the attack constituted a hate crime.",
+   "query_a": "The killing was widespread in Canada's national news and led to considerable controversy as to whether the attack was a hate crime.",
+   "query_b": "The killing was widespread in the national news in Mexico and led to considerable controversy as to whether the attack was a hate crime."
+  },
+  {
+   "split": "train",
+   "relation": "P27",
+   "a": "Thomas Cecil, Earl of Exeter, Lord Burghley and minister to Elizabeth I of England.",
+   "b": "Thomas Cecil, Earl of Exeter, Lord Burghley and minister to Elizabeth I of Malaysia.",
+   "query_a": "Thomas Cecil, Earl of Exeter, Lord Burghley and Minister for Elizabeth I of England.",
+   "query_b": "Thomas Cecil, Earl of Exeter, Lord Burghley and Minister for Elizabeth I of Malaysia."
+  },
+  {
+   "split": "train",
+   "relation": "P36",
+   "a": "According to Alexander of Telese, it was Henry's idea that Roger, who then ruled all of Southern Italy and Sicily, should have the title of king and rule in Palermo, where, he alleged, kings had ruled in the past.",
+   "b": "According to Alexander of Telese, it was Henry's idea that Roger, who then ruled all of Southern Italy and Sicily, should have the title of king and rule in Edmonton, where, he alleged, kings had ruled in the past.",
+   "query_a": "According to Alexander von Telese, it was Henry's idea that Roger, who ruled all of southern Italy and Sicily at that time, should have the title of king and ruler in Palermo, where he claimed kings had ruled in the past.",
+   "query_b": "According to Alexander von Telese, it was Henry's idea that Roger, who ruled all of southern Italy and Sicily at that time, should have the title of king and ruler in Edmonton, where he claimed kings had ruled in the past."
+  },
+  {
+   "split": "train",
+   "relation": "P127",
+   "a": "As of 2013, Hari Vasudev oversees Yahoo Groups and Yahoo!",
+   "b": "As of 2013, Hari Vasudev oversees Yahoo Groups and Airbus.",
+   "query_a": "Since 2013 Hari Vasudev has been supervising Yahoo groups and Yahoo!",
+   "query_b": "Hari Vasudev has been managing Yahoo Groups and Airbus since 2013."
+  },
+  {
+   "split": "train",
+   "relation": "P127",
+   "a": "In 2005, P\u00e9rez signed a developmental contract with World Wrestling Entertainment (WWE), where he worked for developmental territories Deep South Wrestling and Florida Championship Wrestling, winning the tag team championship in both and the FCW Florida Heavyweight Championship.",
+   "b": "In 2005, P\u00e9rez signed a developmental contract with British Broadcasting Corporation (BBC), where he worked for developmental territories Deep South Wrestling and Florida Championship Wrestling, winning the tag team championship in both and the FCW Florida Heavyweight Championship.",
+   "query_a": "In 2005, P\u00e9rez signed a development contract with World Wrestling Entertainment (WWE), where he worked for Deep South Wrestling and Florida Championship Wrestling and won the Tag Team Championship both in the FCW Florida Heavyweight Championship.",
+   "query_b": "In 2005, P\u00e9rez signed a development contract with the British Broadcasting Corporation (BBC), where he worked for the Deep South Wrestling and Florida Championship Wrestling development areas and won the Tag Team Championship both in the FCW Florida Heavyweight Championship."
+  },
+  {
+   "split": "train",
+   "relation": "P159",
+   "a": "In 1939 Godzinsky embarked on a career that would make him the chief conductor at a number of prominent Scandinavian theaters such as the Swedish Theatre, Helsinki, the Royal Dramatic Theatre, Stockholm, and the Gothenburg City Theatre, Gothenburg.",
+   "b": "In 1939 Godzinsky embarked on a career that would make him the chief conductor at a number of prominent Scandinavian theaters such as the Swedish Theatre, Helsinki, the Royal Dramatic Theatre, Leeds, and the Gothenburg City Theatre, Gothenburg.",
+   "query_a": "In 1939, Godzinsky began a career as principal conductor at several prominent Scandinavian theatres such as Swedish Theatre, Helsinki, Royal Dramatic Theatre, Stockholm and Gothenburg City Theatre, Gothenburg.",
+   "query_b": "In 1939, Godzinsky began a career as principal conductor at several prominent Scandinavian theatres such as the Swedish Theatre, Helsinki, the Royal Dramatic Theatre, Leeds and Gothenburg City Theatre, Gothenburg."
+  },
+  {
+   "split": "train",
+   "relation": "P27",
+   "a": "Shamash-shum-ukin was the Assyrian king of Babylon from 668-648 BC.He was the second son of the Assyrian King Esarhaddon.",
+   "b": "Shamash-shum-ukin was the Assyrian king of Finland from 668-648 BC.He was the second son of the Assyrian King Esarhaddon.",
+   "query_a": "Shamash-shum-ukin was the Assyrian king of Babylon and the second son of Assyrian king Esarhaddon from 668-648 BC.",
+   "query_b": "Shamash-shum-ukin was the Assyrian king of Finland from 668-648 BC and the second son of Assyrian king Esarhaddon."
+  },
+  {
+   "split": "dev",
+   "relation": "P495",
+   "a": "Noise Unit is a Canadian industrial band, founded by Bill Leeb of Front Line Assembly as a side project.",
+   "b": "Noise Unit is a Japan industrial band, founded by Bill Leeb of Front Line Assembly as a side project.",
+   "query_a": "Noise Unit is a Canadian industrial band founded by Bill Leeb of Front Line Assembly as a side project.",
+   "query_b": "Noise Unit is a Japanese industrial band founded by Bill Leeb of Front Line Assembly as a side project."
+  },
+  {
+   "split": "dev",
+   "relation": "P30",
+   "a": "Heaphy Spur (77\u00b014\u2032S161\u00b018\u2032E\ufeff / \ufeff77.233\u00b0S 161.300\u00b0E) is a prominent, curved, rock spur, 4 nautical miles (7 km) long, which descends from the southern side of the Clare Range and divides the head of Victoria Upper Glacier in Victoria Land, Antarctica.",
+   "b": "Heaphy Spur (77\u00b014\u2032S161\u00b018\u2032E\ufeff / \ufeff77.233\u00b0S 161.300\u00b0E) is a prominent, curved, rock spur, 4 nautical miles (7 km) long, which descends from the southern side of the Clare Range and divides the head of Victoria Upper Glacier in Victoria Land, Asia.",
+   "query_a": "Heaphy Track (77\u00b014\u2032S161\u00b018\u2032E / 77.233\u00b0S 161.30\u00b0E) is a prominent, curved promontory with a length of 7 km, which descends from the south side of the Clare Range and divides the head of Victoria Upper Glacier in the Victoria Land in Antarctica.",
+   "query_b": "Heaphy Track (77\u00b014\u2032S161\u00b018\u2032E / 77.233\u00b0S 161.30\u00b0E) is a prominent, curved promontory with a length of 7 km, which descends from the south side of the Clare Range and divides the head of Victoria Upper Glacier in the Asian Victoria Land."
+  },
+  {
+   "split": "dev",
+   "relation": "P449",
+   "a": "The format was modified and brought back on CBS in 1974 as Tattletales, with Bert Convy as host.",
+   "b": "The format was modified and brought back on ITV1 in 1974 as Tattletales, with Bert Convy as host.",
+   "query_a": "The format was changed and brought back to CBS in 1974 as Tattletales, with Bert Convy as host.",
+   "query_b": "The format was changed and returned to ITV1 in 1974 as Tattletales, with Bert Convy as host."
+  },
+  {
+   "split": "dev",
+   "relation": "P36",
+   "a": "Cantamath is a mathematics competition competed in Christchurch, Canterbury, New Zealand by years 6 to 10 students.",
+   "b": "Cantamath is a mathematics competition competed in Taipei, Canterbury, New Zealand by years 6 to 10 students.",
+   "query_a": "Cantamath is a mathematics competition in Christchurch, Canterbury, New Zealand from years 6 to 10 students.",
+   "query_b": "Cantamath is a mathematics competition held in Taipei, Canterbury, New Zealand from years 6 to 10 students."
+  },
+  {
+   "split": "dev",
+   "relation": "P127",
+   "a": "Nissan Cabstar (kana:\u65e5\u7523\u30fb\u30ad\u30e3\u30d6\u30b9\u30bf\u30fc) is the name used in Japan for two lines of pickup trucks and light commercial vehicles sold by Nissan and built by UD Nissan Diesel, a Volvo AB company and by Renault-Nissan Alliance for the European market.",
+   "b": "Nissan Cabstar (kana:\u65e5\u7523\u30fb\u30ad\u30e3\u30d6\u30b9\u30bf\u30fc) is the name used in Japan for two lines of pickup trucks and light commercial vehicles sold by Nissan and built by UD Nissan Diesel, a Sony Entertainment company and by Renault-Nissan Alliance for the European market.",
+   "query_a": "Nissan Cabstar () is the name for two lines of pickup trucks and light commercial vehicles sold by Nissan and built by UD Nissan Diesel, a company of Volvo AB and Renault-Nissan Alliance for the European market.",
+   "query_b": "Nissan Cabstar () is the name for two lines of pickup trucks and light commercial vehicles sold by Nissan and built by UD Nissan Diesel, a Sony Entertainment company and Renault-Nissan Alliance for the European market."
+  },
+  {
+   "split": "dev",
+   "relation": "P176",
+   "a": "The Macintosh-compatible equivalent was branded as the Deskwriter and competed with Apple's StyleWriter, and the all-in-one equivalent is called OfficeJet.",
+   "b": "The Macintosh-compatible equivalent was branded as the Deskwriter and competed with Honda's StyleWriter, and the all-in-one equivalent is called OfficeJet.",
+   "query_a": "The Macintosh-compatible equivalent was branded as a deskwriter and competed with Apple's StyleWriter, and the all-in-one equivalent is called OfficeJet.",
+   "query_b": "The Macintosh-compatible equivalent was branded as a deskwriter and competed with Honda's StyleWriter, and the all-in-one equivalent is called OfficeJet."
+  },
+  {
+   "split": "dev",
+   "relation": "P103",
+   "a": "P. Glushko\u201d is a Russian company which primarily develops and produces liquid propellant rocket engines.",
+   "b": "P. Glushko\u201d is a Dutch company which primarily develops and produces liquid propellant rocket engines.",
+   "query_a": "P. Glushko is a Russian company that mainly develops and produces liquid fuel rocket engines.",
+   "query_b": "P. Glushko\u00ae is a Dutch company that mainly develops and produces liquid fuel rocket engines."
+  },
+  {
+   "split": "test",
+   "relation": "P30",
+   "a": "Remington Glacier is a steep glacier about 7 nautical miles (13 km) long in Doyran Heights in the Sentinel Range of Ellsworth Mountains, Antarctica.",
+   "b": "Remington Glacier is a steep glacier about 7 nautical miles (13 km) long in Doyran Heights in the Sentinel Range of Ellsworth Mountains, Asia.",
+   "query_a": "Remington Glacier is a glacier in Doyran Heights in the Sentinel Range of the Ellsworth Mountains in Antarctica.",
+   "query_b": "Remington Glacier is a glacier in Doyran Heights in the Sentinel Range of the Ellsworth Mountains in Asia."
+  },
+  {
+   "split": "test",
+   "relation": "P159",
+   "a": "Tata Consultancy Services Limited (TCS) is an Indian multinational information technology (IT) service, consulting and business solutions company headquartered in Mumbai, Maharashtra.",
+   "b": "Tata Consultancy Services Limited (TCS) is an Indian multinational information technology (IT) service, consulting and business solutions company headquartered in Nagoya-shi, Maharashtra.",
+   "query_a": "Tata Consultancy Services Limited (TCS) is an Indian company headquartered in Mumbai, Maharashtra.",
+   "query_b": "Tata Consultancy Services Limited (TCS) is an Indian company based in Nagoya-shi, Maharashtra."
+  },
+  {
+   "split": "test",
+   "relation": "P140",
+   "a": "Poya is a Buddhist public holiday in Sri Lanka.",
+   "b": "Poya is a Christianity public holiday in Sri Lanka.",
+   "query_a": "Poya is a Buddhist holiday in Sri Lanka.",
+   "query_b": "Poya is a holiday of Christianity in Sri Lanka."
+  },
+  {
+   "split": "test",
+   "relation": "P127",
+   "a": "Helsinki City Transport or HKL (Finnish: Helsingin kaupungin liikennelaitos, Swedish: Helsingfors stads trafikverk, abbreviated HST) is the official city-owned public transport company in Helsinki, Finland.",
+   "b": "Helsinki City Transport or HKL (Finnish: Helsingin kaupungin liikennelaitos, Swedish: BSkyB stads trafikverk, abbreviated HST) is the official city-owned public transport company in Helsinki, Finland.",
+   "query_a": "Helsinki City Transport or HKL (Finnish: Helsingin kaupungin liikennelaitos, Swedish: Helsingfors stads trafikverk, abbreviated HST) is the official public transport company in Helsinki, Finland.",
+   "query_b": "Helsinki City Transport or HKL (Finnish: Helsingin kaupungin liikennelaitos, Swedish: BSkyB stads trafikverk, abbreviated HST) is the official public transport company in Helsinki, Finland."
+  },
+  {
+   "split": "test",
+   "relation": "P17",
+   "a": "Within Rwanda it borders Kibungo to the south and Byumba to the west.",
+   "b": "Within Nigeria it borders Kibungo to the south and Byumba to the west.",
+   "query_a": "Within Rwanda, it is bordered by Kibungo in the south and Byumba in the west.",
+   "query_b": "Within Nigeria, it is bordered by Kibungo in the south and Byumba in the west."
+  },
+  {
+   "split": "test",
+   "relation": "P740",
+   "a": "It is home to the University of Denver, many university students, and other residents and businesses, including the first Chipotle Mexican Grill.",
+   "b": "It is home to the University of Sofia, many university students, and other residents and businesses, including the first Chipotle Mexican Grill.",
+   "query_a": "It is home to the University of Denver, many students, and other residents and businesses, including the first Chipotle Mexican Grill.",
+   "query_b": "It is home to Sofia University, many students, and other residents and businesses, including the first Chipotle Mexican Grill."
+  },
+  {
+   "split": "test",
+   "relation": "P495",
+   "a": "He was also one of three teachers to be given the privilege of teaching the mandolin to Princess Margherita of the Royal family of Italy; Belisario Mattera and Constantino Bertucci also received that honor.",
+   "b": "He was also one of three teachers to be given the privilege of teaching the mandolin to Princess Margherita of the Royal family of Scotland; Belisario Mattera and Constantino Bertucci also received that honor.",
+   "query_a": "He was also one of three teachers who were privileged to teach Princess Margherita of the royal family of Italy the mandolin; Belisario Mattera and Constantino Bertucci also received this honor.",
+   "query_b": "He was also one of three teachers who were privileged to teach the mandolin to Princess Margherita of the Royal Family of Scotland; Belisario Mattera and Constantino Bertucci also received this honor."
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""runs the queued jobs in order, obeying afterok / afterany as SLURM does"""
+import json, os, subprocess, sys
+Q, code = os.environ["MOCK_Q"], {}
+for f in sorted(os.listdir(Q)):
+    j = json.load(open(f"{Q}/{f}"))
+    if j["state"] != "PENDING":
+        code[j["id"]] = j.get("rc", 1); continue
+    dep = [a.split("=", 1)[1] for a in j["args"] if a.startswith("--dependency=")]
+    for d in (dep[0].split(",") if dep else []):
+        kind, *ids = d.split(":")
+        assert all(i in code for i in ids), (j, "depends on a later job")
+        if kind == "afterok" and any(code[i] for i in ids):
+            j["state"] = "CANCELLED"
+    if j["state"] == "PENDING":
+        out = [a.split("=", 1)[1] for a in j["args"] if a.startswith("--output=")][0].replace("%j", j["id"])
+        j["state"] = "RUNNING"; json.dump(j, open(f"{Q}/{f}", "w"))
+        j["rc"] = subprocess.run(["bash", j["args"][-1]], stdout=open(out, "w"), stderr=subprocess.STDOUT,
+                                 env=dict(os.environ, SLURM_JOB_ID=j["id"])).returncode
+        j["state"] = "COMPLETED" if j["rc"] == 0 else "FAILED"
+    code[j["id"]] = j.get("rc", 1); json.dump(j, open(f"{Q}/{f}", "w"))
+    print(j["id"], j["state"], [a for a in j["args"] if a.startswith("--job-name")][0][11:], flush=True)

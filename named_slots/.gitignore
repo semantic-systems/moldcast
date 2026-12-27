@@ -1,0 +1,16 @@
+# large or temporary: environments, downloads, models, logs, test folders
+/refined_env/
+/refined_cache/
+/sparsecl_env
+/sparsecl_repo/
+/hf_cache/
+/before_rerun/
+/rerun_logs/
+/results_nov2026/
+/shared_results/
+/logs/
+/cache/
+/data/
+/results/
+/kg/runs*/
+/tests/tmp*/

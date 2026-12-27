@@ -1,0 +1,110 @@
+{
+ "counterfact2/train/passages": {
+  "texts": 14782,
+  "mean_tokens": 11.3,
+  "longest": 25,
+  "cut_at_64": 0.0,
+  "object_lost_at_64": 0.0,
+  "cut_at_128": 0.0,
+  "object_lost_at_128": 0.0
+ },
+ "counterfact2/train/queries": {
+  "texts": 14782,
+  "mean_tokens": 11.4,
+  "longest": 27,
+  "cut_at_64": 0.0,
+  "object_lost_at_64": 0.0,
+  "cut_at_128": 0.0,
+  "object_lost_at_128": 0.0
+ },
+ "counterfact2/dev/passages": {
+  "texts": 882,
+  "mean_tokens": 11.3,
+  "longest": 20,
+  "cut_at_64": 0.0,
+  "object_lost_at_64": 0.0,
+  "cut_at_128": 0.0,
+  "object_lost_at_128": 0.0
+ },
+ "counterfact2/dev/queries": {
+  "texts": 882,
+  "mean_tokens": 11.4,
+  "longest": 21,
+  "cut_at_64": 0.0,
+  "object_lost_at_64": 0.0,
+  "cut_at_128": 0.0,
+  "object_lost_at_128": 0.0
+ },
+ "counterfact2/test/passages": {
+  "texts": 4952,
+  "mean_tokens": 11.6,
+  "longest": 23,
+  "cut_at_64": 0.0,
+  "object_lost_at_64": 0.0,
+  "cut_at_128": 0.0,
+  "object_lost_at_128": 0.0
+ },
+ "counterfact2/test/queries": {
+  "texts": 4952,
+  "mean_tokens": 11.4,
+  "longest": 24,
+  "cut_at_64": 0.0,
+  "object_lost_at_64": 0.0,
+  "cut_at_128": 0.0,
+  "object_lost_at_128": 0.0
+ },
+ "trex2/train/passages": {
+  "texts": 7958,
+  "mean_tokens": 37.1,
+  "longest": 114,
+  "cut_at_64": 0.045,
+  "object_lost_at_64": 0.0132,
+  "cut_at_128": 0.0,
+  "object_lost_at_128": 0.0
+ },
+ "trex2/train/queries": {
+  "texts": 7958,
+  "mean_tokens": 34.3,
+  "longest": 267,
+  "cut_at_64": 0.0231,
+  "object_lost_at_64": 0.0052,
+  "cut_at_128": 0.001,
+  "object_lost_at_128": 0.0001
+ },
+ "trex2/dev/passages": {
+  "texts": 1104,
+  "mean_tokens": 35.6,
+  "longest": 110,
+  "cut_at_64": 0.0399,
+  "object_lost_at_64": 0.0163,
+  "cut_at_128": 0.0,
+  "object_lost_at_128": 0.0
+ },
+ "trex2/dev/queries": {
+  "texts": 1104,
+  "mean_tokens": 32.8,
+  "longest": 110,
+  "cut_at_64": 0.0236,
+  "object_lost_at_64": 0.0045,
+  "cut_at_128": 0.0,
+  "object_lost_at_128": 0.0
+ },
+ "trex2/test/passages": {
+  "texts": 2346,
+  "mean_tokens": 37.2,
+  "longest": 99,
+  "cut_at_64": 0.0482,
+  "object_lost_at_64": 0.0183,
+  "cut_at_128": 0.0,
+  "object_lost_at_128": 0.0
+ },
+ "trex2/test/queries": {
+  "texts": 2346,
+  "mean_tokens": 34.4,
+  "longest": 83,
+  "cut_at_64": 0.0315,
+  "object_lost_at_64": 0.0068,
+  "cut_at_128": 0.0,
+  "object_lost_at_128": 0.0
+ }
+}

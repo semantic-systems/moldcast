@@ -42,6 +42,11 @@ Single pass (--single_pass): the slot head reads the token states of the FROZEN 
 itself, so one encoder pass per text gives both the cosine embedding (its CLS token, as before)
 and the slots; only the slot head (and the combination weights) are trained.
 
+Baseline without the clash form (--score ip): the same encoder and slot head, but the head outputs
+the query vector and the stored vector directly, n (k + 2) free numbers each, and K is their plain
+inner product. It stores exactly as many numbers as the clash and has no commitments or values, so
+comparing the two shows what the form of the clash itself contributes.
+
 The retrieval score is  F(q, d) = cos(q, d) + alpha * K~(q, d),  where K~ = (w_K / w_cos) K uses
 the weights learned in training (so alpha = 1 is the trained combination) and alpha is tuned on
 the dev split exactly as SparseCL tunes its Hoyer weight. F is itself one inner product.
@@ -95,8 +100,9 @@ class SlotHead(nn.Module):
     """n learned queries cross-attend to the token states, then mix among themselves."""
 
     def __init__(self, d_in, n_slots, value_dim, d_model=256, n_heads=4, n_mix=2,
-                 value_act="linear"):
+                 value_act="linear", score="clash"):
         super().__init__()
+        self.score = score
         if value_act == "sphere" and value_dim < 2:
             raise ValueError("--value_act sphere needs --value_dim >= 2 (a 1-d unit value is "
                              "only +1 or -1 and has no gradient)")
@@ -108,7 +114,8 @@ class SlotHead(nn.Module):
         layer = nn.TransformerEncoderLayer(d_model, n_heads, 4 * d_model, dropout=0.0,
                                            batch_first=True, norm_first=True)
         self.mix = nn.TransformerEncoder(layer, n_mix) if n_mix > 0 else nn.Identity()
-        self.out = nn.Linear(d_model, 1 + value_dim)
+        # score "ip": a free query part and a free stored part, k + 2 numbers each per slot
+        self.out = nn.Linear(d_model, 2 * (value_dim + 2) if score == "ip" else 1 + value_dim)
 
     def forward(self, h, mask, return_attn=False):
         x = self.proj(h.float())
@@ -116,6 +123,9 @@ class SlotHead(nn.Module):
         s, attn = self.cross(q, x, x, key_padding_mask=~mask.bool(), need_weights=return_attn)
         s = self.mix(self.norm(s + q))
         z = self.out(s)                                            # (B, n, 1 + k)
+        if self.score == "ip":                    # (query part, stored part) in place of (a, v)
+            zq, zd = z.chunk(2, dim=-1)
+            return (zq, zd, attn) if return_attn else (zq, zd)
         a = torch.sigmoid(z[..., 0])
         # linear values cannot saturate: with tanh, training can switch K off by driving every
         # value into the flat part of tanh (all passages then share one value and K = 0)
@@ -243,7 +253,7 @@ class SlotEncoder(nn.Module):
     def __init__(self, backbone, n_slots=16, value_dim=8, d_model=256, n_heads=4, n_mix=2,
                  max_len=512, value_act="linear", gate_dim=16, cos_dim=None,
                  init_wk=1.0, init_wcos=50.0, frozen_backbone=False, cos_pooling="cls",
-                 span_k=0, span_window=1, slot_attention=0):
+                 span_k=0, span_window=1, slot_attention=0, score="clash"):
         super().__init__()
         self.config = dict(backbone=backbone, n_slots=n_slots, value_dim=value_dim,
                            d_model=d_model, n_heads=n_heads, n_mix=n_mix, max_len=max_len,
@@ -251,7 +261,10 @@ class SlotEncoder(nn.Module):
                            init_wk=init_wk, init_wcos=init_wcos,
                            frozen_backbone=frozen_backbone, cos_pooling=cos_pooling,
                            span_k=span_k, span_window=span_window,
-                           slot_attention=slot_attention)
+                           slot_attention=slot_attention, score=score)
+        self.score = score
+        if score == "ip" and (span_k or slot_attention):
+            raise ValueError("--score ip uses the standard slot head")
         if gate_dim and not cos_dim:
             raise ValueError("gate_dim needs cos_dim (the frozen cosine embedding size)")
         self.gate = nn.Linear(cos_dim, gate_dim) if gate_dim else None
@@ -273,7 +286,7 @@ class SlotEncoder(nn.Module):
                                      n_slots, value_dim, d_model, value_act, span_k, span_window)
         else:
             self.head = SlotHead(self.encoder.config.hidden_size, n_slots, value_dim, d_model,
-                                 n_heads, n_mix, value_act)
+                                 n_heads, n_mix, value_act, score)
         # learned combination weights: logit = w_K * K + w_cos * cos (both positive). w_cos starts
         # at 50 (SparseCL's temperature 0.02); w_K starts small, because at initialisation K is
         # noise of order 1 per pair: w_K * K would otherwise swamp the cosine signal, and training
@@ -347,18 +360,26 @@ class SlotEncoder(nn.Module):
     # ---- the clash term, directly and as an inner product ----
     def clash(self, aq, vq, ad, vd):
         """(Bq, n), (Bq, n, k), (Bd, n), (Bd, n, k) -> (Bq, Bd), the direct formula."""
+        if self.score == "ip":                    # aq: the queries' query part, vd: the stored part
+            return aq.flatten(1) @ vd.flatten(1).T / self.n
         diff = (vd.unsqueeze(0) - vq.unsqueeze(1)).pow(2).sum(-1)  # (Bq, Bd, n)
         return (aq.unsqueeze(1) * ad.unsqueeze(0) * diff).sum(-1) / self.n
 
     def clash_per_slot(self, aq, vq, ad, vd):
         """aligned pairs (B, n), (B, n, k) x2 -> (B, n): each slot's share a^q a^d ||v^d - v^q||^2
         (sums to n * K over slots)."""
+        if self.score == "ip":
+            return (aq * vd).sum(-1)
         return aq * ad * (vd - vq).pow(2).sum(-1)
 
     def stored_vec(self, a, v):
+        if self.score == "ip":
+            return v.flatten(1)
         return torch.cat([a * v.pow(2).sum(-1), a, (a.unsqueeze(-1) * v).flatten(1)], dim=1)
 
     def query_vec(self, a, v):
+        if self.score == "ip":
+            return a.flatten(1) / self.n
         return torch.cat([a, a * v.pow(2).sum(-1), (-2 * a.unsqueeze(-1) * v).flatten(1)],
                          dim=1) / self.n
 

@@ -1,0 +1,241 @@
+{
+ "name": "trex2",
+ "source": "T-REx (LAMA release)",
+ "relations": [
+  "P30",
+  "P27",
+  "P176",
+  "P103",
+  "P495",
+  "P17",
+  "P20",
+  "P449",
+  "P740",
+  "P19",
+  "P159",
+  "P364",
+  "P127",
+  "P140",
+  "P641",
+  "P36"
+ ],
+ "relation_counts": {
+  "P30": 463,
+  "P27": 325,
+  "P176": 412,
+  "P103": 244,
+  "P495": 410,
+  "P17": 414,
+  "P20": 431,
+  "P449": 474,
+  "P740": 563,
+  "P19": 275,
+  "P159": 570,
+  "P364": 220,
+  "P127": 358,
+  "P140": 247,
+  "P641": 0,
+  "P36": 298
+ },
+ "settings": {
+  "paraphraser": "backtranslate",
+  "max_words": 45,
+  "typed": false
+ },
+ "splits": {
+  "train": {
+   "pairs": 3979,
+   "queries": 7958,
+   "corpus": 7958,
+   "heldout_template_pairs": 0,
+   "mean_words": 24.6,
+   "subject_name_differs_from_label": 0.293
+  },
+  "dev": {
+   "pairs": 552,
+   "queries": 1104,
+   "corpus": 1104,
+   "heldout_template_pairs": 0,
+   "mean_words": 23.6,
+   "subject_name_differs_from_label": 0.283
+  },
+  "test": {
+   "pairs": 1173,
+   "queries": 2346,
+   "corpus": 2346,
+   "heldout_template_pairs": 0,
+   "mean_words": 24.9,
+   "subject_name_differs_from_label": 0.308
+  }
+ },
+ "examples": [
+  {
+   "split": "train",
+   "relation": "P364",
+   "a": "English athlete Anya Major performed as the unnamed heroine and David Graham as Big Brother.",
+   "b": "Serbian Cyrillic athlete Anya Major performed as the unnamed heroine and David Graham as Big Brother.",
+   "query_a": "The English athlete Anya Major played as an unnamed heroine and David Graham as a Big Brother.",
+   "query_b": "Serbian Cyrillic athlete Anya Major appeared as an unnamed heroine and David Graham as a Big Brother."
+  },
+  {
+   "split": "train",
+   "relation": "P30",
+   "a": "Lie Cliff (76\u00b042\u2032S117\u00b037\u2032W\ufeff / \ufeff76.700\u00b0S 117.617\u00b0W) is a prominent rock cliff at the eastern foot of Mount Steere, in the Crary Mountains of Antarctica.",
+   "b": "Lie Cliff (76\u00b042\u2032S117\u00b037\u2032W\ufeff / \ufeff76.700\u00b0S 117.617\u00b0W) is a prominent rock cliff at the eastern foot of Mount Steere, in the Crary Mountains of Americas.",
+   "query_a": "Lie Cliff () is a cliff on the eastern foot of Mount Steere in the Crary Mountains of Antarctica.",
+   "query_b": "Lie Cliff () is a rock cliff at the foot of Mount Steere in the Crary Mountains of Americas."
+  },
+  {
+   "split": "train",
+   "relation": "P127",
+   "a": "Apple's consumer software includes the OS X and iOS operating systems, the iTunes media player, the Safari web browser, and the iLife and iWork creativity and productivity suites.",
+   "b": "Infogrames's consumer software includes the OS X and iOS operating systems, the iTunes media player, the Safari web browser, and the iLife and iWork creativity and productivity suites.",
+   "query_a": "Apple's consumer software includes OS X and iOS operating systems, iTunes Media Player, Safari web browser and iLife and iWork creativity and productivity suites.",
+   "query_b": "Infogrames consumer software includes OS X and iOS operating systems, iTunes Media Player, Safari web browser, and iLife and iWork creativity and productivity suites."
+  },
+  {
+   "split": "train",
+   "relation": "P159",
+   "a": "Powerball is a lottery operated by New South Wales Lotteries in New South Wales and the Australian Capital Territory, Tattersalls in Victoria and Tasmania, Golden Casket in Queensland, the South Australia Lotteries Commission, and Lotterywest in Western Australia.",
+   "b": "Powerball is a lottery operated by New South Wales Lotteries in New South Wales and the Australian Capital Territory, Tattersalls in Victoria and Tasmania, Golden Casket in Columbus, Indiana, the South Australia Lotteries Commission, and Lotterywest in Western Australia.",
+   "query_a": "Powerball is a lottery operated by New South Wales Lotteries in New South Wales and the Australian Capital Territory, Tattersalls in Victoria and Tasmania, Golden Casket in Queensland, the South Australia Lotteries Commission and Lotterywest in Western Australia.",
+   "query_b": "Powerball is a lottery operated by New South Wales Lotteries in New South Wales and the Australian Capital Territory, Tattersalls in Victoria and Tasmania, Golden Casket in Columbus, Indiana, the South Australia Lotteries Commission and Lotterywest in Western Australia."
+  },
+  {
+   "split": "train",
+   "relation": "P449",
+   "a": "He was an actor on the NBC / Universal TV series Emergency!",
+   "b": "He was an actor on the Bravo network / Universal TV series Emergency!",
+   "query_a": "He was an actor in the NBC / Universal TV series Emergency!",
+   "query_b": "He was an actor in the Bravo network / Universal TV series Emergency!"
+  },
+  {
+   "split": "train",
+   "relation": "P364",
+   "a": "Oru Kal Oru Kannadi (English: A Stone, A Mirror) abbreviated as OKOK is an Tamil romantic comedy film written and directed by M. Rajesh.",
+   "b": "Oru Kal Oru Kannadi (English: A Stone, A Mirror) abbreviated as OKOK is an Finnish romantic comedy film written and directed by M. Rajesh.",
+   "query_a": "Oru Kal Oru Kannadi (A Stone, A Mirror) is a Tamil comedy by M. Rajesh.",
+   "query_b": "Oru Kal Oru Kannadi (A Stone, A Mirror) is a Finnish comedy by M. Rajesh."
+  },
+  {
+   "split": "train",
+   "relation": "P20",
+   "a": "Christian Ranucci, also sentenced to death for a child murder, was guillotined at Marseille's Baumettes prison sixteen days later.",
+   "b": "Christian Ranucci, also sentenced to death for a child murder, was guillotined at Indianapolis's Baumettes prison sixteen days later.",
+   "query_a": "Christian Ranucci, also sentenced to death for a child murder, was sentenced to death 16 days later in Baumette's prison in Marseilles Guillotin.",
+   "query_b": "Christian Ranucci, also sentenced to death for a child murder, was sentenced to death 16 days later in Baumette's prison in Indianapolis Guillotin."
+  },
+  {
+   "split": "dev",
+   "relation": "P30",
+   "a": "The Beardmore Glacier in Antarctica is one of the largest valley glaciers in the world, being 200 km (125 mi) long and having a width of 40 km (25 mi).",
+   "b": "The Beardmore Glacier in Europe is one of the largest valley glaciers in the world, being 200 km (125 mi) long and having a width of 40 km (25 mi).",
+   "query_a": "The Beardmore Glacier in Antarctica is one of the largest valley glaciers in the world, is 200 km long and has a width of 40 km.",
+   "query_b": "The Beardmore Glacier in Europe is one of the largest valley glaciers in the world, is 200 km long and has a width of 40 km."
+  },
+  {
+   "split": "dev",
+   "relation": "P127",
+   "a": "In February 2011, Amtrak announced the Gateway Project, a plan to build a right of way and new tunnels from Newark Penn Station to New York Penn Station, passing through Secaucus Junction, which would be shared with NJT trains.",
+   "b": "In February 2011, Apple Inc. announced the Gateway Project, a plan to build a right of way and new tunnels from Newark Penn Station to New York Penn Station, passing through Secaucus Junction, which would be shared with NJT trains.",
+   "query_a": "In February 2011, Amtrak announced the Gateway Project, a plan for the construction of a path and new tunnel from Newark Penn Station to New York Penn Station, through the Secaucus Junction, which was to be shared with the NJT trains.",
+   "query_b": "In February 2011, Apple Inc. announced the Gateway Project, a plan for the construction of a path and new tunnel from Newark Penn Station to New York Penn Station, through Secaucus Junction, to be shared with NJT trains."
+  },
+  {
+   "split": "dev",
+   "relation": "P449",
+   "a": "His first television appearance was an opera skit on CBS's The Many Loves of Dobie Gillis with Dwayne Hickman, in which he performed a medley of famous opera arias.",
+   "b": "His first television appearance was an opera skit on Public Broadcasting Service (PBS)'s The Many Loves of Dobie Gillis with Dwayne Hickman, in which he performed a medley of famous opera arias.",
+   "query_a": "His first television appearance was an opera on CBS's The Many Loves of Dobie Gillis with Dwayne Hickman, in which he performed a medley of famous opera arias.",
+   "query_b": "His first television appearance was an opera kit at the Public Broadcasting Service (PBS)'s The Many Loves of Dobie Gillis with Dwayne Hickman, where he performed a medley of famous opera arias."
+  },
+  {
+   "split": "dev",
+   "relation": "P740",
+   "a": "E.Town Concrete, or sometimes called E-Town, is an American rock band from Elizabeth, New Jersey.",
+   "b": "E.Town Concrete, or sometimes called E-Town, is an American rock band from Hull, Massachusetts.",
+   "query_a": "E.Town Concrete is an American rock band from Elizabeth, New Jersey.",
+   "query_b": "E.Town Concrete is an American rock band from Hull, Massachusetts."
+  },
+  {
+   "split": "dev",
+   "relation": "P17",
+   "a": "Another was Saint Finnian, who left St Enda and founded the monastery of Moville (where Saint Columba spent part of his youth) and who afterwards became bishop of Lucca in Tuscany, Italy.",
+   "b": "Another was Saint Finnian, who left St Enda and founded the monastery of Moville (where Saint Columba spent part of his youth) and who afterwards became bishop of Lucca in Tuscany, Madagascar.",
+   "query_a": "Another was Saint Finnian, who left St. Enda and founded the monastery of Moville (where Saint Columba spent part of his youth) and later became bishop of Lucca in Tuscany, Italy.",
+   "query_b": "Another was Saint Finnian, who left St. Enda and founded the monastery of Moville (where Saint Columba spent part of his youth) and then became Bishop of Lucca in Tuscany, Madagascar."
+  },
+  {
+   "split": "dev",
+   "relation": "P17",
+   "a": "He also played in Malaysia with Melaka TMFC in 2006.",
+   "b": "He also played in Finnish with Melaka TMFC in 2006.",
+   "query_a": "In 2006 he played for Melaka TMFC in Malaysia.",
+   "query_b": "In 2006 he also played in Finnish with Melaka TMFC."
+  },
+  {
+   "split": "dev",
+   "relation": "P159",
+   "a": "Heelis is the headquarters of the National Trust, in Swindon, Wiltshire.",
+   "b": "Heelis is the headquarters of the National Trust, in Anaheim, CA, Wiltshire.",
+   "query_a": "Heelis is the seat of the National Trust in Swindon, Wiltshire.",
+   "query_b": "Heelis is the seat of the National Trust in Anaheim, CA, Wiltshire."
+  },
+  {
+   "split": "test",
+   "relation": "P140",
+   "a": "Carmichael supervised the efforts of the Church of Scientology's Volunteer Ministers group at Ground Zero after 9/11.",
+   "b": "Carmichael supervised the efforts of the Church of Muslim's Volunteer Ministers group at Ground Zero after 9/11.",
+   "query_a": "Carmichael supervised the efforts of the Group of Volunteer Ministers of the Church of Scientology on the ground Zero after September 11.",
+   "query_b": "Carmichael monitored the efforts of the Group of Muslim Volunteer Ministers in Ground Zero after September 11."
+  },
+  {
+   "split": "test",
+   "relation": "P176",
+   "a": "Displacement ranges from 1.6 L to 1.8 L. The direct successor was the M43, which uses a chain driven camshaft, however in 1989 BMW also released the M42, a higher performance DOHC four-cylinder engine with the same block dimensions as the 1.8 litre M40.",
+   "b": "Displacement ranges from 1.6 L to 1.8 L. The direct successor was the M43, which uses a chain driven camshaft, however in 1989 Adobe also released the M42, a higher performance DOHC four-cylinder engine with the same block dimensions as the 1.8 litre M40.",
+   "query_a": "The direct successor was the M43, which uses a chain-driven camshaft, but in 1989 BMW also released the M42, a more powerful DOHC four-cylinder engine with the same block dimensions as the 1.8 liter M40.",
+   "query_b": "The direct successor was the M43, which uses a chain-driven camshaft, but in 1989 Adobe also released the M42, a more powerful DOHC four-cylinder engine with the same block dimensions as the 1.8 liter M40."
+  },
+  {
+   "split": "test",
+   "relation": "P30",
+   "a": "Senegambia and Niger was a short-lived administrative unit of the French possessions in Africa, formed in 1902 and reorganized in 1904 into Upper Senegal and Niger.",
+   "b": "Senegambia and Niger was a short-lived administrative unit of the French possessions in Oceania, formed in 1902 and reorganized in 1904 into Upper Senegal and Niger.",
+   "query_a": "Senegambia and Niger was a short-lived administrative unit of French property in Africa, founded in 1902 and reorganized in 1904 in Obersenegal and Niger.",
+   "query_b": "Senegambia and Niger was a short-lived administrative unit of French property in Oceania, founded in 1902 and reorganized in 1904 in Obersenegal and Niger."
+  },
+  {
+   "split": "test",
+   "relation": "P127",
+   "a": "He was commissioned by Sears Roebuck to paint a series of portraits of its founders and officers, and many of his portraits still are displayed in the Sears Tower in Chicago.",
+   "b": "He was commissioned by Venice to paint a series of portraits of its founders and officers, and many of his portraits still are displayed in the Sears Tower in Chicago.",
+   "query_a": "He was commissioned by Sears Roebuck to paint a series of portraits of his founders and officers, and many of his portraits are still on display at the Sears Tower in Chicago.",
+   "query_b": "He was commissioned by Venice to paint a series of portraits of his founders and officers, and many of his portraits are still on display at the Sears Tower in Chicago."
+  },
+  {
+   "split": "test",
+   "relation": "P159",
+   "a": "Reaktion Books is an independent book publisher based in Islington, London, England.",
+   "b": "Reaktion Books is an independent book publisher based in Islington, Oxford, Mississippi.",
+   "query_a": "Reaktion Books is an independent book publishing house based in Islington, London, England.",
+   "query_b": "Reaktion Books is an independent book publishing house based in Islington, Oxford, Mississippi."
+  },
+  {
+   "split": "test",
+   "relation": "P495",
+   "a": "Bailey frequently guest conducts ensembles such as the Edmonton Symphony Orchestra, Cappella Romana, The Portland Baroque Orchestra and Pro Coro Canada.",
+   "b": "Bailey frequently guest conducts ensembles such as the Edmonton Symphony Orchestra, Cappella Romana, The Portland Baroque Orchestra and Pro Coro Indonesia.",
+   "query_a": "Bailey often conducts ensembles such as the Edmonton Symphony Orchestra, Cappella Romana, the Portland Baroque Orchestra and Pro Coro Canada.",
+   "query_b": "Bailey often conducts ensembles such as the Edmonton Symphony Orchestra, Cappella Romana, the Portland Baroque Orchestra and Pro Coro Indonesia."
+  },
+  {
+   "split": "test",
+   "relation": "P449",
+   "a": "Hidden Hills is an American sitcom that aired on NBC during the 2002-2003 TV season.",
+   "b": "Hidden Hills is an American sitcom that aired on HBO Family during the 2002-2003 TV season.",
+   "query_a": "Hidden Hills is an American sitcom released on NBC in the 2002/2003 season.",
+   "query_b": "Hidden Hills is an American sitcom that was broadcast on the HBO Family during the 2002-2003 TV season."
+  }
+ ]
+}

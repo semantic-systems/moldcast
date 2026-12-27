@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""a stand-in for sbatch: queues the job for tests/mock_slurm/drain, which runs the queue in order"""
+import json, os, sys
+Q = os.environ["MOCK_Q"]; os.makedirs(Q, exist_ok=True)
+n = 1000 + len(os.listdir(Q))
+if os.environ.get("MOCK_REFUSE_AFTER") and n - 1000 >= int(os.environ["MOCK_REFUSE_AFTER"]):
+    sys.exit("sbatch: error: QOSMaxSubmitJobPerUserLimit")
+json.dump(dict(id=str(n), args=sys.argv[1:], state="PENDING"), open(f"{Q}/{n}", "w"))
+print(n)

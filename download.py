@@ -9,7 +9,8 @@ ap.add_argument("--sparsecl_data", action="store_true")
 args = ap.parse_args()
 
 MODELS = ["BAAI/bge-base-en-v1.5", "SparseCL/BGE-SparseCL-arguana",
-          "SparseCL/BGE-SparseCL-hotpotqa", "SparseCL/BGE-SparseCL-msmarco"]
+          "SparseCL/BGE-SparseCL-hotpotqa", "SparseCL/BGE-SparseCL-msmarco",
+          "cross-encoder/nli-deberta-v3-base"]          # the last one for run_extra.sh nli
 MT = ["Helsinki-NLP/opus-mt-en-de", "Helsinki-NLP/opus-mt-de-en"]
 
 for name in MODELS:

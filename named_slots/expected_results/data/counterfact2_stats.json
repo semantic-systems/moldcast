@@ -1,0 +1,270 @@
+{
+ "name": "counterfact2",
+ "relations": [
+  "P30",
+  "P27",
+  "P176",
+  "P103",
+  "P495",
+  "P17",
+  "P20",
+  "P449",
+  "P740",
+  "P19",
+  "P159",
+  "P364",
+  "P127",
+  "P140",
+  "P641",
+  "P36"
+ ],
+ "groups": {
+  "P30": "place",
+  "P27": "place",
+  "P176": "organisation",
+  "P103": "language",
+  "P495": "place",
+  "P17": "place",
+  "P20": "place",
+  "P449": "organisation",
+  "P740": "place",
+  "P19": "place",
+  "P159": "place",
+  "P364": "language",
+  "P127": "organisation",
+  "P140": "other",
+  "P641": "other",
+  "P36": "place"
+ },
+ "settings": {
+  "relations": "functional",
+  "clean": "v2",
+  "paraphraser": "counterfact"
+ },
+ "relation_counts": {
+  "P30": 871,
+  "P27": 863,
+  "P176": 823,
+  "P103": 821,
+  "P495": 810,
+  "P17": 792,
+  "P20": 736,
+  "P449": 710,
+  "P740": 703,
+  "P19": 697,
+  "P159": 682,
+  "P364": 681,
+  "P127": 393,
+  "P140": 392,
+  "P641": 261,
+  "P36": 123
+ },
+ "heldout_templates": [
+  "The headquarter of {} is in",
+  "The language of {} is",
+  "What sport does {} play? They play",
+  "{} holds a citizenship from",
+  "{} is a native speaker of",
+  "{} is follower of",
+  "{} is in",
+  "{} is native to",
+  "{} that was founded in",
+  "{} was released on",
+  "{}'s capital city,",
+  "{}'s life ended in",
+  "{}'s owner",
+  "{}, developed by",
+  "{}, that was created in",
+  "{}, which is located in"
+ ],
+ "splits": {
+  "train": {
+   "pairs": 7391,
+   "queries": 14782,
+   "corpus": 14782,
+   "heldout_template_pairs": 0
+  },
+  "dev": {
+   "pairs": 441,
+   "queries": 882,
+   "corpus": 882,
+   "heldout_template_pairs": 0
+  },
+  "test": {
+   "pairs": 2476,
+   "queries": 4952,
+   "corpus": 4952,
+   "heldout_template_pairs": 1655
+  }
+ },
+ "examples": [
+  {
+   "split": "train",
+   "relation": "P36",
+   "a": "Seine's capital city is Paris.",
+   "b": "Seine's capital city is Tokyo.",
+   "query_a": "Seine's capital is Paris.",
+   "query_b": "Seine's capital, Tokyo."
+  },
+  {
+   "split": "train",
+   "relation": "P36",
+   "a": "Sovereign Military Order of Malta's capital, Rome.",
+   "b": "Sovereign Military Order of Malta's capital, Paris.",
+   "query_a": "The capital city of Sovereign Military Order of Malta is Rome.",
+   "query_b": "Sovereign Military Order of Malta's capital is Paris."
+  },
+  {
+   "split": "train",
+   "relation": "P36",
+   "a": "Colony of Vancouver Island, which has the capital city Victoria.",
+   "b": "Colony of Vancouver Island, which has the capital city Rome.",
+   "query_a": "Colony of Vancouver Island's capital, Victoria.",
+   "query_b": "Colony of Vancouver Island's capital is Rome."
+  },
+  {
+   "split": "train",
+   "relation": "P127",
+   "a": "Speicherstadt, by Hamburg.",
+   "b": "Speicherstadt, by Apple.",
+   "query_a": "Speicherstadt is owned by Hamburg.",
+   "query_b": "Speicherstadt's owner Apple."
+  },
+  {
+   "split": "train",
+   "relation": "P449",
+   "a": "Nash Bridges premiered on CBS.",
+   "b": "Nash Bridges premiered on MTV.",
+   "query_a": "Nash Bridges is to debut on CBS.",
+   "query_b": "Nash Bridges was released on MTV."
+  },
+  {
+   "split": "train",
+   "relation": "P103",
+   "a": "Olivier Rabourdin spoke the language French.",
+   "b": "Olivier Rabourdin spoke the language Finnish.",
+   "query_a": "The mother tongue of Olivier Rabourdin is French.",
+   "query_b": "Olivier Rabourdin, speaker of Finnish."
+  },
+  {
+   "split": "train",
+   "relation": "P27",
+   "a": "Egid Quirin Asam has a citizenship from Germany.",
+   "b": "Egid Quirin Asam has a citizenship from Austria.",
+   "query_a": "Egid Quirin Asam, who has a citizenship from Germany.",
+   "query_b": "Egid Quirin Asam is a citizen of Austria."
+  },
+  {
+   "split": "dev",
+   "relation": "P159",
+   "a": "The headquarters of Scottish Socialist Party is in Glasgow.",
+   "b": "The headquarters of Scottish Socialist Party is in Toronto.",
+   "query_a": "Scottish Socialist Party is headquartered in Glasgow.",
+   "query_b": "The headquarter of Scottish Socialist Party is located in Toronto."
+  },
+  {
+   "split": "dev",
+   "relation": "P30",
+   "a": "Skeidshovden Mountain, in Antarctica.",
+   "b": "Skeidshovden Mountain, in Africa.",
+   "query_a": "Skeidshovden Mountain is located in the continent Antarctica.",
+   "query_b": "Skeidshovden Mountain is located in Africa."
+  },
+  {
+   "split": "dev",
+   "relation": "P176",
+   "a": "Ferrari 348 is produced by Ferrari.",
+   "b": "Ferrari 348 is produced by Toyota.",
+   "query_a": "Ferrari 348 is a product of Ferrari.",
+   "query_b": "Ferrari 348, created by Toyota."
+  },
+  {
+   "split": "dev",
+   "relation": "P27",
+   "a": "Edmund Husserl, who has a citizenship from Germany.",
+   "b": "Edmund Husserl, who has a citizenship from Sweden.",
+   "query_a": "Edmund Husserl, who is a citizen of Germany.",
+   "query_b": "Edmund Husserl is a citizen of Sweden."
+  },
+  {
+   "split": "dev",
+   "relation": "P103",
+   "a": "Darry Cowl spoke the language French.",
+   "b": "Darry Cowl spoke the language Russian.",
+   "query_a": "Darry Cowl, speaker of French.",
+   "query_b": "The mother tongue of Darry Cowl is Russian."
+  },
+  {
+   "split": "dev",
+   "relation": "P103",
+   "a": "The mother tongue of Louis Florencie is French.",
+   "b": "The mother tongue of Louis Florencie is Russian.",
+   "query_a": "Louis Florencie spoke the language French.",
+   "query_b": "The native language of Louis Florencie is Russian."
+  },
+  {
+   "split": "dev",
+   "relation": "P20",
+   "a": "Jacques Parizeau succumbed at Montreal.",
+   "b": "Jacques Parizeau succumbed at Moscow.",
+   "query_a": "Jacques Parizeau lost their life at Montreal.",
+   "query_b": "Jacques Parizeau died at Moscow."
+  },
+  {
+   "split": "test",
+   "relation": "P740",
+   "a": "Odesza was founded in Seattle.",
+   "b": "Odesza was founded in Brooklyn.",
+   "query_a": "Odesza formed in Seattle.",
+   "query_b": "Odesza was started in Brooklyn."
+  },
+  {
+   "split": "test",
+   "relation": "P103",
+   "a": "Adrienne Monnier spoke the language French.",
+   "b": "Adrienne Monnier spoke the language English.",
+   "query_a": "Adrienne Monnier, a native French.",
+   "query_b": "The mother tongue of Adrienne Monnier is English."
+  },
+  {
+   "split": "test",
+   "relation": "P27",
+   "a": "Masahiko Nishimura, a citizen of Japan.",
+   "b": "Masahiko Nishimura, a citizen of Italy.",
+   "query_a": "Masahiko Nishimura, who has a citizenship from Japan.",
+   "query_b": "Masahiko Nishimura, who holds a citizenship from Italy."
+  },
+  {
+   "split": "test",
+   "relation": "P364",
+   "a": "The language of Uspekhi Fizicheskikh Nauk is Russian.",
+   "b": "The language of Uspekhi Fizicheskikh Nauk is Hindi.",
+   "query_a": "The language of Uspekhi Fizicheskikh Nauk was Russian.",
+   "query_b": "The original language of Uspekhi Fizicheskikh Nauk is Hindi."
+  },
+  {
+   "split": "test",
+   "relation": "P103",
+   "a": "Jean-Baptiste Henri Lacordaire is a native speaker of French.",
+   "b": "Jean-Baptiste Henri Lacordaire is a native speaker of English.",
+   "query_a": "Jean-Baptiste Henri Lacordaire spoke the language French.",
+   "query_b": "Jean-Baptiste Henri Lacordaire, speaker of English."
+  },
+  {
+   "split": "test",
+   "relation": "P103",
+   "a": "Don Cossacks is a native speaker of Russian.",
+   "b": "Don Cossacks is a native speaker of Italian.",
+   "query_a": "The mother tongue of Don Cossacks is Russian.",
+   "query_b": "Don Cossacks, a native Italian."
+  },
+  {
+   "split": "test",
+   "relation": "P740",
+   "a": "Rock Plaza Central was founded in Toronto.",
+   "b": "Rock Plaza Central was founded in Chicago.",
+   "query_a": "Rock Plaza Central started in Toronto.",
+   "query_b": "Rock Plaza Central that was founded in Chicago."
+  }
+ ]
+}

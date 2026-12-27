@@ -6,6 +6,8 @@ datasets
 huggingface_hub
 numpy
 sentencepiece        # tokenizers of the OPUS-MT translation models (benchmark build)
+sacremoses           # the same
+scipy
 
 # Optional
 # matplotlib         # the number probe's figure

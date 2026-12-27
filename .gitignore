@@ -1,0 +1,14 @@
+__pycache__/
+._*
+.DS_Store
+/logs/
+/results/
+/cache/
+/cr/cache/
+/cr/runs/
+/cr/runs_extra/
+/data/
+/sparsecl_env/
+/sparsecl_repo/
+/hf_cache/
+wandb/
