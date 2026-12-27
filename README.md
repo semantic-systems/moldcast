@@ -14,7 +14,6 @@ benchmarks and the tests of the explanations. It has its own scripts and README.
 | Section 5, what the free slots encode | `bash run_all.sh analysis` |
 | Appendix, Table 5: capacity | `bash run_all.sh round2` |
 | Sections 6 and 7, Tables 3, 4 and 6: named slots | `named_slots/` |
-| Every system on all three symmetric benchmarks, with one set of settings | `bash run_extra.sh all` |
 
 The section and table numbers in the rest of this file, in the scripts and in the output of
 `make_table.py` are those of the paper's first version, "Contradiction Retrieval with a Single Inner
@@ -54,7 +53,7 @@ interpret_slots.py          slot analysis of MOLDCAST 16x8 (Section 8)
 explore_slots.py            value clusters of MOLDCAST 16x8 on the corpus (Section 8)
 probe_numbers.py            controlled number probe (Section 8)
 
-run_extra.sh                every system on the three symmetric benchmarks (see below)
+run_extra.sh                optional, not in the paper: every system on the three symmetric benchmarks
 make_table_extra.py         prints its tables (results/extra_tables.md)
 nli_baseline.py             an off-the-shelf NLI cross-encoder on the symmetric benchmarks
 cr/test_ip.py               unit tests of the baseline without the clash form
@@ -130,7 +129,10 @@ that have already finished, so it can safely be run again after a failure. When 
 SparseCL's models and outputs are in `sparsecl_repo/results/` and `sparsecl_repo/test_results/`.
 All other results are in `results/`.
 
-## Every system on the three symmetric benchmarks
+## Optional: every system on the three symmetric benchmarks
+
+**These runs are not in the paper, and nothing in the paper depends on them.** The script has only been
+tested on small fake data.
 
 `bash run_extra.sh all` trains and evaluates every system on VitaminC, CounterFact and T-REx with one
 set of settings, five seeds each (`SEEDS="0 1 2"` for three), and writes `results/extra_tables.md`:
