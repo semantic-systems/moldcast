@@ -233,6 +233,8 @@ bash named_slots/tests/smoke.sh           # the named slots on fake data with ti
   SparseCL's scoring rule to the embeddings that its own script computes (`make_dump_script.py`).
 - **Licence.** The code is released under the MIT licence (`LICENSE`). The benchmark is derived
   from VitaminC, which is released under CC BY-SA 3.0 following Wikipedia's terms, so the benchmark
-  data built by `build_vitaminc.py` is distributed under CC BY-SA 3.0. The T-REx benchmark contains
-  Wikipedia sentences too, and the CounterFact benchmark is derived from CounterFact; see their
-  authors' terms.
+  data built by `build_vitaminc.py` is distributed under CC BY-SA 3.0. The
+  CounterFact benchmark is derived from CounterFact, whose repository is under the MIT licence. The
+  T-REx benchmark is derived from T-REx (CC BY-SA 4.0) through LAMA (CC BY-NC 4.0). It is for
+  non-commercial use, with attribution to T-REx, LAMA and Wikipedia. The files are in
+  `named_slots/expected_results/benchmarks.tar.gz`.
