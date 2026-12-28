@@ -9,11 +9,15 @@ benchmarks and the tests of the explanations. It has its own scripts and README.
 
 | In the paper | Where |
 | --- | --- |
-| Section 3, Table 1: SparseCL's benchmarks, query-free control | `bash run_all.sh round1` |
-| Sections 4 and 5, Table 2: the VitaminC benchmark | `bash run_all.sh round2`, then `diagnose` and `validate` |
-| Section 5, what the free slots encode | `bash run_all.sh analysis` |
-| Appendix, Table 5: capacity | `bash run_all.sh round2` |
-| Sections 6 and 7, Tables 3, 4 and 6: named slots | `named_slots/` |
+| Section 4, Table 1: SparseCL's benchmarks, query-free control | `bash run_all.sh round1` |
+| Sections 5 and 6, Table 2: the VitaminC benchmark | `bash run_all.sh round2`, then `diagnose` and `validate` |
+| Section 6, what the free slots encode | `bash run_all.sh analysis` |
+| Appendix C, Table 4: capacity | `bash run_all.sh round2` |
+| Sections 3 and 7, Appendix D, Tables 3 and 5: named slots | `named_slots/` |
+
+The repository also contains tests and outputs that the paper does not report, for example the
+ablation of single slots, further variants of the entity linker, and preliminary experiments. They are
+kept so that our runs are documented completely.
 
 The section and table numbers in the rest of this file, in the scripts and in the output of
 `make_table.py` are those of the paper's first version, "Contradiction Retrieval with a Single Inner

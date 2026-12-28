@@ -1,6 +1,6 @@
 # Named slots: one slot per Wikidata property
 
-The second part of the paper (Sections 6 and 7, and the appendix). Each slot of the clash is tied to one
+The named version of MOLDCAST (Sections 3 and 7 of the paper, and Appendices A, B and D). Each slot of the clash is tied to one
 Wikidata property, so that the score says which property two texts disagree about. This folder is
 self-contained: run every command from inside it.
 
@@ -39,11 +39,21 @@ tests/                  tests on fake data
 | shuffled labels | arm `shuffled_sd` |
 | separate sigmoids / clash trains commitments / values of any length | `abl_sigmoid` / `abl_joint` / `abl_unbounded` |
 | all three taken back | arm `prop` |
-| attribution, ablation, intervention | E2, E3, E5 (E1: commitments, E4: values) |
+| attribution | E2 (top-1) |
+| intervention: exchanging the values of target and confounder | E5 (swap) |
+| commitments and values tested directly (Appendix D) | E1, E4 |
+| entity linker | gate `linked_soft` ("linker, all entities" in `table_acl.md`) |
 | CounterFact, T-REx | `counterfact2`, `trex2` |
 
-The other arms and benchmarks (`routed`, `*_bound`, `trex3`, 128 tokens) were further experiments and
-are not in the paper. The preliminary benchmark with all 33 properties is `counterfact`.
+Some experiments in this folder are not in the paper: the ablation of single slots (E3), the share of
+the gold slot, the tests on other subjects beyond the 48.4% in Section 7 (E6), the other linker variants
+and the linker results of the other systems, the arms `routed` and `*_bound`, the benchmark `trex3`, and
+texts of 128 tokens.
+
+Before the first experiment, we fixed six criteria for the named slots (`CRITERIA` in `make_table.py`).
+The paper does not report them, but the scripts still check them. A first model failed two of them on a
+preliminary benchmark with all 33 properties (`counterfact`), which led to the current model and
+benchmarks.
 
 ## Running
 
@@ -67,10 +77,13 @@ tar xzf expected_results/benchmarks.tar.gz
 
 | In the paper | File in `expected_results/results/` |
 | --- | --- |
-| Table 3, CounterFact | `table_cf2.md` (Tables 3, 4 and 6) |
-| Table 3, T-REx | `table_natural_trex2.md` |
-| Table 4 | `table_acl.md` (Sections 2 and 3); SparseCL on CounterFact without binding: `table_cf2.md` |
-| Table 6 | `table_acl.md` (Section 4) |
-| Preliminary benchmark (40.9%) | `table.md` |
+| Table 3, attribution | `table_cf2.md` (its Table 3) and `table_natural_trex2.md` |
+| Table 3, retrieval on CounterFact | `table_cf2.md`, `entity_gate_cf2.md` and `table_acl.md` (its Section 3) |
+| Table 3, retrieval on T-REx | `table_acl.md` (its Section 2) |
+| Table 5 | `table_acl.md` (its Section 4) |
+| Section 7, exchanging the values | `table_cf2.md` (its Table 6) and `table_natural_trex2.md` |
+| Section 7, entity linker (92.2%) | `table_acl.md` (its Section 2) |
+| Section 7, trained on CounterFact, tested on T-REx (51.0%); linear classifier (64.2%) | `table_natural_trex2.md` |
+| Not in the paper: preliminary benchmark | `table.md` |
 
 A new run writes the same files to `results/`.
